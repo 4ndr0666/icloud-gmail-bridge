@@ -1,0 +1,8 @@
+name: "icloud-gmail-bridge CodeQL Config"
+
+paths-ignore:
+  - dist
+  - vendor
+  - kernel
+  - build
+  - target

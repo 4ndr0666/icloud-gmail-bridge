@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REPOFORGE // iCloud-Gmail Bridge — 3lectric 6lass Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="threeglass-frame">
+    <header class="threeglass-header" role="banner">
+      <div class="threeglass-brand">
+        <div class="threeglass-glyph-well" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="36" height="36" class="threeglass-glyph">
+            <circle cx="64" cy="64" r="52" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="21.78 21.78" stroke-linecap="round" />
+            <circle cx="64" cy="64" r="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.7" stroke-linecap="round" />
+            <path d="M64 30 L91.3 47 L91.3 81 L64 98 L36.7 81 L36.7 47 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            <text x="64" y="67" text-anchor="middle" dominant-baseline="central" class="threeglass-psi-core">Ψ</text>
+          </svg>
+        </div>
+        <div class="threeglass-brand-text">
+          <div class="threeglass-wordmark">REPOFORGE</div>
+          <div class="threeglass-subtitle">ICLOUD-GMAIL-BRIDGE v1.1 // READ-ONLY IMAP → GMAIL</div>
+        </div>
+      </div>
+
+      <div class="threeglass-telemetry" aria-label="System telemetry">
+        <div class="threeglass-stat">
+          <span class="threeglass-stat-label">TRANSPORT</span>
+          <span class="threeglass-stat-value" id="stat-transport">--</span>
+        </div>
+        <div class="threeglass-stat">
+          <span class="threeglass-stat-label">BACKEND</span>
+          <span class="threeglass-stat-value" id="stat-backend">--</span>
+        </div>
+        <div class="threeglass-stat">
+          <span class="threeglass-stat-label">QUOTA CAP</span>
+          <span class="threeglass-stat-value" id="stat-quota">4000/m</span>
+        </div>
+        <div class="threeglass-stat">
+          <span class="threeglass-stat-label">STATE</span>
+          <span class="threeglass-stat-value" id="stat-state">IDLE</span>
+        </div>
+      </div>
+
+      <nav class="threeglass-nav" aria-label="Primary views">
+        <button class="threeglass-control threeglass-tab" data-view="dashboard" aria-current="true" type="button">DASHBOARD</button>
+        <button class="threeglass-control threeglass-tab" data-view="setup" aria-current="false" type="button">SETUP WIZARD</button>
+        <button class="threeglass-control threeglass-tab" data-view="deadletters" aria-current="false" type="button">DEAD LETTERS</button>
+      </nav>
+    </header>
+
+    <main id="view-dashboard" class="threeglass-workspace">
+      <section class="threeglass-col-left">
+        <section class="threeglass-panel" aria-labelledby="heading-folders">
+          <div class="threeglass-panel-head">
+            <h2 id="heading-folders" class="threeglass-section-title">01 / ICLOUD FOLDERS (READ-ONLY EXAMINE)</h2>
+            <span class="threeglass-tag" id="folder-count-tag">0 FOLDERS</span>
+          </div>
+          <div id="folder-grid" class="threeglass-asset-grid" role="listbox" aria-label="iCloud IMAP folders">
+            <div class="threeglass-empty">RUN AUTH CHECK OR DRY RUN TO POPULATE FOLDER INVENTORY.</div>
+          </div>
+        </section>
+
+        <section class="threeglass-panel" aria-labelledby="heading-evidence">
+          <div class="threeglass-panel-head">
+            <h2 id="heading-evidence" class="threeglass-section-title">02 / PRE-FLIGHT EVIDENCE</h2>
+            <span class="threeglass-tag" id="auth-status-tag">UNVERIFIED</span>
+          </div>
+          <dl class="threeglass-kv-grid" id="evidence-kv">
+            <dt>ACCOUNT</dt><dd id="ev-account">--</dd>
+            <dt>DESTINATION</dt><dd id="ev-dest">--</dd>
+            <dt>SELECTED FOLDER</dt><dd id="ev-folder">NONE</dd>
+            <dt>UIDVALIDITY</dt><dd id="ev-uidvalidity">--</dd>
+            <dt>LAST SYNCED UID</dt><dd id="ev-cursor">--</dd>
+            <dt>DISPOSITION</dt><dd id="ev-counts">--</dd>
+          </dl>
+          <div class="threeglass-action-row">
+            <button id="btn-auth-check" class="threeglass-control threeglass-btn-primary" type="button">AUTH CHECK</button>
+            <button id="btn-dry-run" class="threeglass-control" type="button">DRY RUN</button>
+            <button id="btn-retry-failed" class="threeglass-control" type="button">RETRY FAILED</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="threeglass-col-right">
+        <section class="threeglass-panel threeglass-console-panel" aria-labelledby="heading-console">
+          <div class="threeglass-panel-head">
+            <h2 id="heading-console" class="threeglass-section-title">03 / LIVE TELEMETRY &amp; JSON RECEIPT</h2>
+            <div class="threeglass-inline-actions">
+              <button id="btn-copy-console" class="threeglass-control threeglass-btn-compact" type="button">COPY</button>
+              <button id="btn-clear-console" class="threeglass-control threeglass-btn-compact" type="button">CLEAR</button>
+            </div>
+          </div>
+          <pre id="console-output" class="threeglass-console" tabindex="0" aria-live="polite">READY // Localhost 3LG instrument initialized (v1.1.0 post-forwarding dedup active).
+Run AUTH CHECK or configure credentials in SETUP WIZARD.</pre>
+        </section>
+
+        <section class="threeglass-panel" aria-labelledby="heading-workbench">
+          <div class="threeglass-panel-head">
+            <h2 id="heading-workbench" class="threeglass-section-title">04 / SYNC WORKBENCH</h2>
+            <span class="threeglass-tag">RFC822MSGID DEDUP</span>
+          </div>
+          <div class="threeglass-workbench-grid">
+            <label class="threeglass-field">
+              <span>SYNC MODE</span>
+              <select id="wb-mode" class="threeglass-input">
+                <option value="dry-run">dry-run (no Gmail writes)</option>
+                <option value="incremental-safe" selected>incremental-safe (post-forwarding guard)</option>
+                <option value="sync-sent">sync-sent (outbound Sent Messages only)</option>
+                <option value="incremental">incremental (delta sync)</option>
+                <option value="backfill">backfill (historical import)</option>
+                <option value="retry-failed">retry-failed</option>
+              </select>
+            </label>
+            <label class="threeglass-field">
+              <span>EXCLUDE FOLDERS (COMMA-SEPARATED)</span>
+              <input id="wb-exclude" class="threeglass-input" type="text" value="Junk,Deleted Messages" />
+            </label>
+            <label class="threeglass-field">
+              <span>MAX MESSAGES (BLANK = ALL)</span>
+              <input id="wb-max" class="threeglass-input" type="number" min="1" placeholder="e.g. 5 for canary" />
+            </label>
+            <label class="threeglass-checkbox-field">
+              <input id="wb-remote-dedup" type="checkbox" checked />
+              <span>VERIFY REMOTE DEDUP IN DRY-RUN</span>
+            </label>
+          </div>
+          <div class="threeglass-action-row">
+            <button id="btn-run-sync" class="threeglass-control threeglass-btn-primary" type="button">RUN SYNC</button>
+            <button id="btn-run-selected" class="threeglass-control" type="button">SYNC SELECTED FOLDER ONLY</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <main id="view-setup" class="threeglass-setup-view" hidden>
+      <section class="threeglass-panel">
+        <div class="threeglass-panel-head">
+          <h2 class="threeglass-section-title">GUIDED SETUP WIZARD // LOCAL .ENV (CHMOD 0600)</h2>
+          <span class="threeglass-tag" id="setup-env-tag">UNCONFIGURED</span>
+        </div>
+
+        <form id="setup-form" class="threeglass-form">
+          <fieldset class="threeglass-fieldset">
+            <legend>STEP 1 / APPLE ICLOUD MAIL IMAP (READ-ONLY)</legend>
+            <div class="threeglass-form-grid">
+              <label class="threeglass-field">
+                <span>ICLOUD EMAIL ADDRESS</span>
+                <input id="s-account-id" class="threeglass-input" type="email" placeholder="you@icloud.com" required />
+              </label>
+              <label class="threeglass-field">
+                <span>ICLOUD IMAP USERNAME</span>
+                <input id="s-icloud-user" class="threeglass-input" type="text" placeholder="you" required />
+              </label>
+              <label class="threeglass-field threeglass-span-2">
+                <span>APPLE APP-SPECIFIC PASSWORD</span>
+                <input id="s-icloud-pass" class="threeglass-input" type="password" placeholder="xxxx-xxxx-xxxx-xxxx (leave blank to keep existing)" autocomplete="off" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="threeglass-fieldset">
+            <legend>STEP 2 / GMAIL DESTINATION TRANSPORT</legend>
+            <div class="threeglass-toggle-row" role="radiogroup" aria-label="Gmail transport mode">
+              <button type="button" class="threeglass-control threeglass-mode-btn" data-transport="imap-append" aria-current="false">
+                QUICK SETUP — GOOGLE APP PASSWORD
+              </button>
+              <button type="button" class="threeglass-control threeglass-mode-btn" data-transport="gmail-api" aria-current="true">
+                FULL SETUP — GMAIL REST API OAUTH2
+              </button>
+            </div>
+
+            <div class="threeglass-form-grid">
+              <label class="threeglass-field threeglass-span-2">
+                <span>DESTINATION GMAIL ADDRESS</span>
+                <input id="s-gmail-email" class="threeglass-input" type="email" placeholder="you@gmail.com" required />
+              </label>
+            </div>
+
+            <div id="setup-gmail-api-fields" class="threeglass-form-grid">
+              <label class="threeglass-field">
+                <span>GOOGLE OAUTH CLIENT ID</span>
+                <input id="s-gmail-client-id" class="threeglass-input" type="text" placeholder="xxxxx.apps.googleusercontent.com" />
+              </label>
+              <label class="threeglass-field">
+                <span>GOOGLE OAUTH CLIENT SECRET</span>
+                <input id="s-gmail-client-secret" class="threeglass-input" type="password" placeholder="GOCSPX-... (leave blank to keep existing)" autocomplete="off" />
+              </label>
+              <label class="threeglass-field threeglass-span-2">
+                <span>GMAIL REFRESH TOKEN</span>
+                <input id="s-gmail-refresh-token" class="threeglass-input" type="password" placeholder="1//... (click Authorize in Browser below)" autocomplete="off" />
+              </label>
+              <div class="threeglass-span-2 threeglass-helper-row">
+                <button id="btn-oauth-start" class="threeglass-control threeglass-btn-primary" type="button">AUTHORIZE GMAIL IN BROWSER</button>
+                <span class="threeglass-muted" id="oauth-redirect-hint">Redirect URI: http://127.0.0.1:3847/callback</span>
+              </div>
+            </div>
+
+            <div id="setup-gmail-imap-fields" class="threeglass-form-grid" hidden>
+              <label class="threeglass-field threeglass-span-2">
+                <span>GOOGLE APP PASSWORD</span>
+                <input id="s-gmail-app-pass" class="threeglass-input" type="password" placeholder="xxxx xxxx xxxx xxxx" autocomplete="off" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="threeglass-fieldset">
+            <legend>STEP 3 / CHECKPOINT STATE &amp; FORWARDING GUARD</legend>
+            <div class="threeglass-toggle-row" role="radiogroup" aria-label="State store backend">
+              <button type="button" class="threeglass-control threeglass-backend-btn" data-backend="sqlite" aria-current="true">
+                LOCAL SQLITE
+              </button>
+              <button type="button" class="threeglass-control threeglass-backend-btn" data-backend="neon" aria-current="false">
+                NEON SERVERLESS POSTGRES
+              </button>
+            </div>
+            <div id="setup-sqlite-fields" class="threeglass-form-grid">
+              <label class="threeglass-field">
+                <span>SQLITE FILE PATH</span>
+                <input id="s-sqlite-path" class="threeglass-input" type="text" value="./bridge-state.sqlite" />
+              </label>
+              <label class="threeglass-field">
+                <span>FORWARDING CUTOVER UTC (ISO-8601)</span>
+                <input id="s-cutover" class="threeglass-input" type="text" placeholder="2026-12-10T02:29:35Z" />
+              </label>
+            </div>
+            <div id="setup-neon-fields" class="threeglass-form-grid" hidden>
+              <label class="threeglass-field">
+                <span>NEON POOLED DATABASE_URL</span>
+                <input id="s-neon-pooled" class="threeglass-input" type="password" placeholder="postgresql://..." autocomplete="off" />
+              </label>
+              <label class="threeglass-field">
+                <span>NEON DIRECT DATABASE_DIRECT_URL</span>
+                <input id="s-neon-direct" class="threeglass-input" type="password" placeholder="postgresql://..." autocomplete="off" />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="threeglass-action-row">
+            <button type="submit" class="threeglass-control threeglass-btn-primary">SAVE .ENV &amp; TEST CONNECTION</button>
+            <span id="setup-status-msg" class="threeglass-muted" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <main id="view-deadletters" class="threeglass-setup-view" hidden>
+      <section class="threeglass-panel">
+        <div class="threeglass-panel-head">
+          <h2 class="threeglass-section-title">DEAD-LETTER QUEUE // ZERO SILENT DROPS</h2>
+          <button id="btn-refresh-dl" class="threeglass-control threeglass-btn-compact" type="button">REFRESH</button>
+        </div>
+        <div class="threeglass-table-wrap">
+          <table class="threeglass-table">
+            <thead>
+              <tr>
+                <th>FOLDER</th>
+                <th>UID</th>
+                <th>BYTES</th>
+                <th>ERROR CODE</th>
+                <th>SUBJECT</th>
+                <th>DETAIL</th>
+              </tr>
+            </thead>
+            <tbody id="deadletter-tbody">
+              <tr><td colspan="6" class="threeglass-empty">NO DEAD-LETTER ITEMS RECORDED.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
