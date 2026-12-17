@@ -20,7 +20,7 @@
     "ui": "tsx src/cli.ts ui"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^0.10.4",
+    "@neondatabase/serverless": "^1.2.2",
     "better-sqlite3": "^11.7.0",
     "googleapis": "^144.0.0",
     "imapflow": "^1.0.171",
